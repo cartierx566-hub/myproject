@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Bom Dia ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.card{
+    background:rgba(0,0,0,0.45);
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:450px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+button{
+    background:#ff4d6d;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin:8px;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+.mensagem{
+    display:none;
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.nome{
+    color:#ffd700;
+    font-weight:bold;
+}
+
+/* imagem fofa */
+.surpresa-img{
+    display:none;
+    margin-top:15px;
+    width:200px;
+    border-radius:15px;
+    animation:zoom 1s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* corações */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Bom dia, <span class="nome" id="nomePessoa"></span> ☀️</h2>
+
+    <button onclick="mostrarMensagem()">Ler mensagem 💌</button>
+    <button onclick="mostrarImagem()">Ver surpresa 🧸</button>
+
+    <div class="mensagem" id="msg">
+        <p>
+        Espero que o teu dia seja leve, bonito e cheio de sorrisos.  
+        Que nada te tire a paz e que cada momento traga pequenas alegrias.
+        </p>
+
+        <p>
+        Lembra-te sempre: <span class="nome" id="nomePessoa2"></span>,  
+        és incrível, especial e muito querida.  
+        O mundo fica melhor só por ter-te nele. ❤️
+        </p>
+
+        <!-- Imagem dentro da mensagem -->
+        <img id="Her" src="ariana grande.jpg" 
+             alt="Ariana Grande fofa" class="surpresa-img">
+    </div>
+</div>
+
+<!-- som local -->
+<audio id="som" src="som.mp3"></audio>
+
+<script>
+/* Define o nome da pessoa */
+const nome = "Shelzia";
+document.getElementById("nomePessoa").innerText = nome;
+document.getElementById("nomePessoa2").innerText = nome;
+
+/* Mostrar mensagem e tocar som */
+function mostrarMensagem(){
+    document.getElementById("msg").style.display="block";
+    document.getElementById("som").play();
+    chuvaCoracoes();
+}
+
+/* Mostrar imagem animada */
+function mostrarImagem(){
+    document.getElementById("imgFofa").style.display = "block";
+    chuvaCoracoes();
+}
+
+/* Chuva de corações */
+function chuvaCoracoes(){
+    for(let i=0;i<30;i++){
+        setTimeout(criarCoracao,i*80);
+    }
+}
+
+function criarCoracao(){
+    const heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(16+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+</script>
+
+</body>
+</html>
