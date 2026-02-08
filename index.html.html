@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:white;
+}
+
+.card{
+    background:rgba(0,0,0,0.45);
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:420px;
+}
+
+button{
+    background:#ff4d6d;
+    border:none;
+    padding:14px 28px;
+    border-radius:25px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#ff1e4d;
+}
+
+.nome{
+    color:#ffd700;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Bom dia, <span class="nome" id="nome"></span> ☀️</h2>
+
+    <p>
+    Só queria começar o teu dia lembrando o quão especial és.  
+    A tua existência ilumina os nossos dias, o teu sorriso acalma os nossos corações  
+    e contigo tudo fica mais bonito.
+    </p>
+
+    <p>
+    Espero que hoje recebas o dobro da felicidade que espalhas.  
+    Porque mereces tudo de bom neste mundo. ❤️
+    </p>
+
+    <button onclick="irSurpresa()">Tenho uma surpresa para ti 🎁</button>
+</div>
+
+<audio id="som" src="som.mp3"></audio>
+
+<script>
+const nome = "Niclésia"; // muda aqui
+document.getElementById("nome").innerText = nome;
+
+function irSurpresa(){
+    document.getElementById("som").play();
+
+    setTimeout(()=>{
+        window.location.href = "fotos.html";
+    }, 800);
+}
+</script>
+
+</body>
+</html>

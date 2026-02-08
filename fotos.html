@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>As nossas memórias ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#fad0c4,#ff9a9e);
+    text-align:center;
+    color:white;
+    overflow:hidden;
+}
+
+h2{
+    margin-top:20px;
+}
+
+.galeria{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    padding:20px;
+}
+
+.galeria img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    transition:transform 0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.1);
+}
+
+/* corações */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+button{
+    background:#ff4d6d;
+    border:none;
+    padding:12px 20px;
+    border-radius:20px;
+    color:white;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Nunca pare de sorrir ❤️</h2>
+
+<div class="galeria">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+</div>
+
+<button onclick="voltar()">Voltar 💌</button>
+
+<script>
+function voltar(){
+    window.location.href = "index.html";
+}
+
+/* chuva de corações automática */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+},300);
+</script>
+
+</body>
+</html>
